@@ -63,18 +63,11 @@ array<shared_ptr<Player<char>>, 2> Memory_Tic_Tac_Toe_UI::setup_players()
 		string name = prompt_player_name("player");
 		PlayerType type = prompt_player_type("Player");
 
-		switch (type)
-		{
-		case PlayerType::RANDOM:
-			players[i] = make_shared<RandomPlayer<char>>(name, symbols[i]);
-			break;
-		case PlayerType::AI:
-			players[i] = make_shared<Memory_Minimax_Player>(name, symbols[i]);
-			break;
-		default:
+		if (type == PlayerType::HUMAN)
 			players[i] = make_shared<Player<char>>(name, symbols[i], PlayerType::HUMAN);
-			break;
-		}
+
+		else
+			players[i] = make_shared<RandomPlayer<char>>(name, symbols[i]);
 	}
 	return players;
 }
@@ -100,35 +93,4 @@ vector<vector<char>> Memory_Tic_Tac_Toe_Board::get_display_matrix() const
 		}
 	}
 	return DisplayBoard;
-}
-
-{
-	const Board<char> *real_board = get_board_ptr();
-	if (!real_board)
-		return nullopt;
-
-	unique_ptr<Board<char>> sim_board = real_board->clone();
-	if (!sim_board)
-		return nullopt;
-
-	auto candidates = sim_board->get_valid_moves(symbol);
-	if (candidates.empty())
-		return nullopt;
-
-	int best_score = numeric_limits<int>::min();
-	optional<Move<char>> best_move = nullopt;
-
-	for (const auto &m : candidates)
-	{
-		sim_board->update_board(m);
-		int score = minimax(*sim_board, 0, false);
-		sim_board->undo_move(m);
-
-		if (score > best_score)
-		{
-			best_score = score;
-			best_move = m;
-		}
-	}
-	return best_move;
 }
