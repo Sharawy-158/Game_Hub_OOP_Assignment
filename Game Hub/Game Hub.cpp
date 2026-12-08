@@ -1,6 +1,7 @@
 #include "BoardGame_Framework.h"
 #include "Memory_Tic_Tac_Toe.h"
 #include "NumericalTicTacToe.h"
+#include "infinite xo.h"
 #include <iostream>
 
 using namespace std;
@@ -26,23 +27,33 @@ void play_Numerical_Tic_Tac_Toe()
     game.run();
 }
 
+void play_Infinite_XO() {
+    auto ui = std::make_shared<InifinteXO_ConsoleUI>();
+    auto board = std::make_shared<InifinteXO_Board>();
+    auto players = ui->setup_players();
+
+    GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
 int main()
 {
     while (true)
     {
-        std::cout << "\n==============================\n"
+        cout << "\n==============================\n"
                   << "   FCAI Board Games Menu\n"
                   << "==============================\n"
                   << "1. Memory Tic-Tac-Toe\n"
                   << "2. Numerical Tic-Tac-Toe\n"
+                  << "3. Infinite X-O (3x3)\n"
                   << "0. Exit\n"
                   << "Choose a game: ";
 
         int choice;
-        if (!(std::cin >> choice))
+        if (!(cin >> choice))
         {
-            std::cin.clear();
-            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
             continue;
         }
 
@@ -57,8 +68,11 @@ int main()
         case 2:
             play_Numerical_Tic_Tac_Toe();
             break;
+        case 3:
+            play_Infinite_XO();
+            break;
         default:
-            std::cout << "Invalid choice. Try again.\n";
+            cout << "Invalid choice. Try again.\n";
             break;
         }
     }
