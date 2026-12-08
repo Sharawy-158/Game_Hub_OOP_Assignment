@@ -16,33 +16,35 @@ bool InifinteXO_Board::update_board(const Move<char>& move) {
         return false;
     }
 
-    board[x][y] = sym;
+    if (sym == 'O' || sym == 'o') 
+        Oldest_PlayerO.push({ x, y });
 
-    if (sym == 'O' || sym == 'o') {
-        int r = x;  int c = y;
-        Oldest_PlayerO.push({ x,y });
-        
-        if (Oldest_PlayerO.size() >=4) {
-            pair<int, int>temp = Oldest_PlayerO.front();
-            r = temp.first;
-            c = temp.second;
-            board[r][c] = BLANK;
-            Oldest_PlayerO.pop();
-        }
-    }
+    else if (sym == 'X' || sym == 'x') 
+        Oldest_PlayerX.push({ x, y });
 
-    else if (sym == 'X' || sym == 'x') {
-        int r = x;  int c = y;
-        Oldest_PlayerX.push({ x,y });
+     board[x][y] = sym;
 
-        if (Oldest_PlayerX.size() >= 4) {
-            pair<int, int>temp = Oldest_PlayerX.front();
-            r = temp.first;
-            c = temp.second;
-            board[r][c] = BLANK;
-            Oldest_PlayerX.pop();
-        }
-    }
+     if (sym == 'O' || sym == 'o') {
+
+         if (Oldest_PlayerX.size() >= 3) {
+             pair<int, int>temp = Oldest_PlayerX.front();
+             int r = temp.first;
+             int c = temp.second;
+             board[r][c] = BLANK;
+             Oldest_PlayerX.pop();
+         }
+     }
+
+     else if (sym == 'X' || sym == 'x') {
+         if (Oldest_PlayerO.size() >= 3) {
+
+             pair<int, int>temp = Oldest_PlayerO.front();
+             int  r = temp.first;
+             int  c = temp.second;
+             board[r][c] = BLANK;
+             Oldest_PlayerO.pop();
+         }
+     }
 
     ++n_moves;
     return true;
@@ -101,12 +103,11 @@ array<shared_ptr<Player<char>>, 2> InifinteXO_ConsoleUI::setup_players() {
 
         switch (type1)
         {
-        case PlayerType::RANDOM:
-            players[0] = make_shared<RandomPlayer<char>>(name1, 'X');
-            break;
-       
-        default:
+        case PlayerType::HUMAN:
             players[0] = make_shared<Player<char>>(name1, 'X', PlayerType::HUMAN);
+            break;
+        default:
+            players[0] = make_shared<RandomPlayer<char>>(name1, 'X');
             break;
         }
     
@@ -115,15 +116,14 @@ array<shared_ptr<Player<char>>, 2> InifinteXO_ConsoleUI::setup_players() {
 
         switch (type2)
         {
-        case PlayerType::RANDOM:
-            players[1] = make_shared<RandomPlayer<char>>(name2, 'O');
-            break;
-
-        default:
-            players[1] = make_shared<Player<char>>(name2, 'O', PlayerType::HUMAN);
-            break;
+          case PlayerType::HUMAN:         
+             players[1] = make_shared<Player<char>>(name2, 'O', PlayerType::HUMAN);
+             break;
+          default:
+             players[1] = make_shared<RandomPlayer<char>>(name2, 'O' );
+             break;
+             
         }
-
     return players;
 }
 
