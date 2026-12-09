@@ -1,7 +1,7 @@
 #include "BoardGame_Framework.h"
 #include "Memory_Tic_Tac_Toe.h"
 #include "NumericalTicTacToe.h"
-#include "infinite xo.h"
+#include "Misere_Tic_Tac_Toe.h"
 #include <iostream>
 
 using namespace std;
@@ -11,6 +11,16 @@ void play_Memory_Tic_Tac_Toe()
 {
     auto ui = make_shared<Memory_Tic_Tac_Toe_UI>();
     auto board = make_shared<Memory_Tic_Tac_Toe_Board>();
+    auto players = ui->setup_players();
+
+    GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
+void play_Misere_Tic_Tac_Toe()
+{
+    auto ui = make_shared<Misere_Tic_Tac_Toe_UI>();
+    auto board = make_shared<Misere_Tic_Tac_Toe_Board>();
     auto players = ui->setup_players();
 
     GameEngine<char> game(board, players, ui);
@@ -27,33 +37,24 @@ void play_Numerical_Tic_Tac_Toe()
     game.run();
 }
 
-void play_Infinite_XO() {
-    auto ui = std::make_shared<InifinteXO_ConsoleUI>();
-    auto board = std::make_shared<InifinteXO_Board>();
-    auto players = ui->setup_players();
-
-    GameEngine<char> game(board, players, ui);
-    game.run();
-}
-
 int main()
 {
     while (true)
     {
-        cout << "\n==============================\n"
+        std::cout << "\n==============================\n"
                   << "   FCAI Board Games Menu\n"
                   << "==============================\n"
-                  << "1. Memory Tic-Tac-Toe\n"
-                  << "2. Numerical Tic-Tac-Toe\n"
-                  << "3. Infinite X-O (3x3)\n"
+                  << "5. Misere Tic Tac Toe\n"
+                  << "9. Numerical Tic-Tac-Toe\n"
+                  << "11. Memory Tic-Tac-Toe\n"
                   << "0. Exit\n"
                   << "Choose a game: ";
 
         int choice;
-        if (!(cin >> choice))
+        if (!(std::cin >> choice))
         {
-            cin.clear();
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            std::cin.clear();
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
             continue;
         }
 
@@ -62,19 +63,18 @@ int main()
 
         switch (choice)
         {
-        case 1:
-            play_Memory_Tic_Tac_Toe();
+        case 5:
+            play_Misere_Tic_Tac_Toe();
             break;
-        case 2:
+        case 9:
             play_Numerical_Tic_Tac_Toe();
             break;
-        case 3:
-            play_Infinite_XO();
+        case 11:
+            play_Memory_Tic_Tac_Toe();
             break;
         default:
-            cout << "Invalid choice. Try again.\n";
+            std::cout << "Invalid choice. Try again.\n";
             break;
         }
     }
-    return 0;
 }
