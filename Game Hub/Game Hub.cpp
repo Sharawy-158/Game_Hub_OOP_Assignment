@@ -2,6 +2,7 @@
 #include "Memory_Tic_Tac_Toe.h"
 #include "NumericalTicTacToe.h"
 #include "Misere_Tic_Tac_Toe.h"
+#include"Diamond_Tic_Tac_Toe.h"
 #include <iostream>
 
 using namespace std;
@@ -27,6 +28,16 @@ void play_Misere_Tic_Tac_Toe()
     game.run();
 }
 
+void play_Diamond_Tic_Tac_Toe()
+{
+    auto ui = make_shared<Diamond_Tic_Tac_Toe_UI>();
+    auto board = make_shared<Diamond_Tic_Tac_Toe_Board>();
+    auto players = ui->setup_players();
+
+    GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
 void play_Numerical_Tic_Tac_Toe()
 {
     auto ui = make_shared<NumericalTicTacToeUI>();
@@ -45,6 +56,7 @@ int main()
                   << "   FCAI Board Games Menu\n"
                   << "==============================\n"
                   << "5. Misere Tic Tac Toe\n"
+                  << "6. Diamond Tic Tac Toe\n"
                   << "9. Numerical Tic-Tac-Toe\n"
                   << "11. Memory Tic-Tac-Toe\n"
                   << "0. Exit\n"
@@ -65,6 +77,9 @@ int main()
         {
         case 5:
             play_Misere_Tic_Tac_Toe();
+            break;
+        case 6:
+            play_Diamond_Tic_Tac_Toe();
             break;
         case 9:
             play_Numerical_Tic_Tac_Toe();
