@@ -5,6 +5,7 @@
 #include "Diamond_Tic_Tac_Toe.h"
 #include "infinite xo.h"
 #include "WORD XO.h"
+#include "5 by 5 XO.h"
 
 #include <iostream>
 
@@ -69,6 +70,15 @@ void play_WORD_Tic_Tac_Toe() {
     game.run();
 }
 
+void play_fiveBYfive_Tic_Tac_Toe() {
+    auto ui = make_shared<FiveBYFiveXO_ConsoleUI>();
+    auto board = make_shared<FiveBYFiveXO_Board>();
+    auto players = ui->setup_players();
+
+    GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
 int main()
 {
     while (true)
@@ -76,6 +86,7 @@ int main()
         cout << "\n==============================\n"
                   << "   FCAI Board Games Menu\n"
                   << "==============================\n"
+                  << "3. 5*5 Tic Tac Toe\n"
                   << "4. Word Tic Tac Toe\n"
                   << "5. Misere Tic Tac Toe\n"
                   << "6. Diamond Tic Tac Toe\n"
@@ -98,6 +109,9 @@ int main()
 
         switch (choice)
         {
+        case 3:
+            play_fiveBYfive_Tic_Tac_Toe();
+            break;
         case 4:
             play_WORD_Tic_Tac_Toe();
             break;
