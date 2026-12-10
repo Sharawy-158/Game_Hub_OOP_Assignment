@@ -17,9 +17,6 @@ public :
 	virtual bool is_draw(const bgf::Player<int>& player) const override;
 
 	vector<bgf::Move<int>> get_valid_moves(int symbol) const override;
-
-	
-
 };
 
 

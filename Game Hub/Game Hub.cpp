@@ -6,7 +6,7 @@
 #include "infinite xo.h"
 #include "WORD XO.h"
 #include "5 by 5 XO.h"
-
+# include "SUS TicTacToe.h"
 #include <iostream>
 
 using namespace std;
@@ -79,6 +79,17 @@ void play_fiveBYfive_Tic_Tac_Toe() {
     game.run();
 }
 
+void play_SUS_Tic_Tac_Toe()
+{
+	auto board = make_shared<SUSTicTacToeBoard>();
+	auto UI = make_shared<SUSTicTacToeUI>();
+	auto player = UI->setup_players();
+
+	bgf::GameEngine <char> game(board, player, UI);
+	game.run();
+	cout << "Final score -> S: " << board->score_s << " | U: " << board->score_u << "\n";
+}
+
 int main()
 {
     while (true)
@@ -86,6 +97,7 @@ int main()
         cout << "\n==============================\n"
                   << "   FCAI Board Games Menu\n"
                   << "==============================\n"
+                  << "1. SUS Tic Tac Toe\n"
                   << "3. 5*5 Tic Tac Toe\n"
                   << "4. Word Tic Tac Toe\n"
                   << "5. Misere Tic Tac Toe\n"
@@ -109,6 +121,9 @@ int main()
 
         switch (choice)
         {
+        case 1:
+            play_SUS_Tic_Tac_Toe()
+            break;
         case 3:
             play_fiveBYfive_Tic_Tac_Toe();
             break;
