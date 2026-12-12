@@ -91,6 +91,7 @@ void play_SUS_Tic_Tac_Toe()
 	cout << "Final score -> S: " << board->score_s << " | U: " << board->score_u << "\n";
 }
 
+<<<<<<< HEAD
 void play_connect_four_Tic_Tac_Toe()
 {
     	auto board = make_shared<ConnectFourTicTacToeBoard>();
@@ -101,6 +102,19 @@ void play_connect_four_Tic_Tac_Toe()
 
 	game.run();
 }
+=======
+void play_Pyramid_Tic_Tac_Toe()
+{
+    auto ui = std::make_shared<PyramidXO_ConsoleUI>();
+    auto board = std::make_shared<PyramidXO_Board>();
+    auto players = ui->setup_players();
+
+    GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
+
+>>>>>>> fab7f9ccc1c342b6052e9934eff653ac5ee59a3e
 int main()
 {
     while (true)
@@ -114,6 +128,7 @@ int main()
                   << "4. Word Tic Tac Toe\n"
                   << "5. Misere Tic Tac Toe\n"
                   << "6. Diamond Tic Tac Toe\n"
+                  << "8. Pyramid Tic Tac Toe\n"
                   << "9. Numerical Tic-Tac-Toe\n"
                   << "10. Infinity Tic-Tac-Toe\n"
                   << "11. Memory Tic-Tac-Toe\n"
@@ -150,6 +165,9 @@ int main()
             break;
         case 6:
             play_Diamond_Tic_Tac_Toe();
+            break;
+        case 8:
+            play_Pyramid_Tic_Tac_Toe();
             break;
         case 9:
             play_Numerical_Tic_Tac_Toe();
