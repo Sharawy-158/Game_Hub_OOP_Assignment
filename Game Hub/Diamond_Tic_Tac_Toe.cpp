@@ -174,3 +174,29 @@ vector<vector<char>> Diamond_Tic_Tac_Toe_Board::get_display_matrix() const
 	return m;
 }
 
+void Diamond_Tic_Tac_Toe_UI::display_board_matrix(const vector<vector<char>>& matrix) const
+{
+	int rows = matrix.size();
+	int cols = matrix[0].size();
+	int c = cols / 2;
+
+	cout << "\n    ";
+	for (int j = 0; j < cols; j++)
+		cout << " " << j << "  ";
+	cout << "\n";
+
+	for (int i = 0; i < rows; i++)
+	{
+		cout << " " << i << "  "; 
+
+		for (int j = 0; j < cols; j++)
+		{
+			if (abs(i - c) + abs(j - c) <= c)
+				cout << "[" << matrix[i][j] << "] ";
+			else
+				cout << "    ";
+		}
+		cout << "\n\n";
+	}
+}
+

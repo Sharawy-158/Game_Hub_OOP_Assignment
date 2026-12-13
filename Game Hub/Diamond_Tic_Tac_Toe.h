@@ -35,5 +35,7 @@ public:
 
 	optional<Move<char>>get_human_move(const Player<char>& player)override;
 
+	void display_board_matrix(const vector<vector<char>>& matrix) const override;
 
 };
+
