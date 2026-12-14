@@ -72,9 +72,13 @@ bool Four_By_Four_Board::is_win(const Player<char>& player) const
 
 bool Four_By_Four_Board::is_draw(const Player<char>& player) const
 {
-	return false;
-}
+	if (is_win(player))
+		return false;
 
+	char opponent = (player.get_symbol() == 'X') ? 'O' : 'X';
+
+	return get_valid_moves(opponent).empty() || n_moves >= 100;
+}
 vector<Move<char>> Four_By_Four_Board::get_valid_moves(char symbol) const
 {
 	vector<Move<char>> moves;
