@@ -9,6 +9,7 @@
 #include "SUS TicTacToe.h"
 #include "Connect Four TicTacToe.h"
 #include"four_by_four_Tic_Tac_Toe.h"
+#include"pyramid xo.h"
 
 #include <iostream>
 
@@ -94,7 +95,6 @@ void play_SUS_Tic_Tac_Toe()
 }
 
 
-<<<<<<< HEAD
 void play_connect_four_Tic_Tac_Toe()
 {
     	auto board = make_shared<ConnectFourTicTacToeBoard>();
@@ -105,7 +105,6 @@ void play_connect_four_Tic_Tac_Toe()
 
 	game.run();
 }
-=======
 void play_Pyramid_Tic_Tac_Toe()
 {
     auto ui = std::make_shared<PyramidXO_ConsoleUI>();
@@ -128,7 +127,6 @@ void play_four_by_four_Tic_Tac_toe()
 }
 
 
->>>>>>> fab7f9ccc1c342b6052e9934eff653ac5ee59a3e
 int main()
 {
     while (true)
@@ -164,7 +162,7 @@ int main()
         switch (choice)
         {
         case 1:
-            play_SUS_Tic_Tac_Toe()
+            play_SUS_Tic_Tac_Toe();
             break;
         case 2:
             play_connect_four_Tic_Tac_Toe();
