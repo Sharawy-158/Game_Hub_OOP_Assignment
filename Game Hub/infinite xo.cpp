@@ -2,6 +2,7 @@
 using  namespace std;
 using  namespace bgf;
 
+// ==================== Infinity_XO_Board ====================
 
 InifinteXO_Board::InifinteXO_Board()
     : Board<char>(3, 3, BLANK) {
@@ -85,6 +86,7 @@ vector<Move<char>> InifinteXO_Board::get_valid_moves(char symbol) const {
 
 
 
+// ==================== infinity_XO_ConsoleUI ====================
 
 
 InifinteXO_ConsoleUI::InifinteXO_ConsoleUI()
